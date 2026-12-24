@@ -1,0 +1,46 @@
+{
+  "start_scene": "hall",
+  "scenes": {
+    "hall": {
+      "text": "Вы в темном коридоре. Впереди дверь, а в углу стоит стол.",
+      "is_ending": false,
+      "choices": [
+        {
+          "text": "Осмотреть стол",
+          "next_scene": "table",
+          "give_item": "Ключ"
+        },
+        {
+          "text": "Открыть дверь ключом",
+          "next_scene": "freedom",
+          "req_item": "Ключ"
+        },
+        {
+          "text": "Выбить дверь (-30 HP)",
+          "next_scene": "freedom",
+          "req_stat": {
+            "hp": 40
+          },
+          "stat_change": {
+            "hp": -30
+          }
+        }
+      ]
+    },
+    "table": {
+      "text": "На столе лежал ключ. Вы забрали его.",
+      "is_ending": false,
+      "choices": [
+        {
+          "text": "Вернуться к двери",
+          "next_scene": "hall"
+        }
+      ]
+    },
+    "freedom": {
+      "text": "Дверь открыта! Победа!",
+      "is_ending": true,
+      "choices": []
+    }
+  }
+}
